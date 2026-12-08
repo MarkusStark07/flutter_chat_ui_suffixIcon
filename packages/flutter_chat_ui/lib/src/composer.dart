@@ -141,7 +141,7 @@ class Composer extends StatefulWidget {
 
   /// IconButton widget placed at the suffixIcon of the TextField
   /// Can be used to implement additional features like speech-to-text or others.
-  final IconButton? textFieldSuffixIconButton;
+  final Widget? textFieldSuffixWidget;
 
   /// Creates a message composer widget.
   const Composer({
@@ -188,7 +188,7 @@ class Composer extends StatefulWidget {
     this.sendButtonHidden = false,
     this.inputClearMode = InputClearMode.always,
     this.contentInsertionConfiguration,
-    this.textFieldSuffixIconButton,
+    this.textFieldSuffixWidget,
   });
 
   @override
@@ -318,10 +318,10 @@ class _ComposerState extends State<Composer> {
                           widget.inputFillColor ??
                           theme.surfaceContainerHigh.withValues(alpha: 0.8),
                       hoverColor: Colors.transparent,
-                      suffixIcon: widget.textFieldSuffixIconButton != null
+                      suffixIcon: widget.textFieldSuffixWidget != null
                           ? StatefulBuilder(
                           builder: (context, setState) {
-                            return widget.textFieldSuffixIconButton!;
+                            return widget.textFieldSuffixWidget!;
                           }
                       )
                           : null,
